@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event ToDo App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-image:url("photo.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 95vh;
+      margin: 0;
+    }
+    .todo-container {
+      background: rgba(137, 166, 248, 0.9);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(88, 223, 233, 1);
+      width: 500px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #f4e9f5;
+    }
+    input, .date-input {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      outline: 2px solid rgb(117, 221, 240);
+      background: #b1e0f3;
+      margin-right: 8px;
+    }
+    button {
+      padding: 15px;
+      border: none;
+      background: linear-gradient(90deg, #2575fc, #6a11cb);
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 40px;
+    }
+    li {
+      background: #f9f9f9;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .finish {
+      color: green;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="todo-container">
+    <h2>📅 MY EVENTS LIST</h2>
+    <input id="taskInput" type="text" placeholder="Enter activity...">
+    <input id="dateInput" type="date" class="date-input">
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      const taskInput = document.getElementById('taskInput');
+      const dateInput = document.getElementById('dateInput');
+      const task = taskInput.value.trim();
+      const date = dateInput.value;
+
+      if (task === '' || date === '') return;
+
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${task} - ${date}</span>`;
+
+      const finishBtn = document.createElement('span');
+      finishBtn.textContent = '✔ Done';
+      finishBtn.className = 'finish';
+      finishBtn.onclick = () => li.remove();
+
+      li.appendChild(finishBtn);
+      document.getElementById('taskList').appendChild(li);
+
+      taskInput.value = '';
+      dateInput.value = '';
+    }
+  </script>
+</body>
+</html>
